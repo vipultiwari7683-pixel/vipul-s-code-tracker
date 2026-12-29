@@ -1,0 +1,1422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vipul's Code Tracker</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0b1020;
+    --panel: #141d32;
+    --panel2: #1b2740;
+    --text: #f1f5ff;
+    --muted: #94a3b8;
+    --accent: #8b75ff;
+    --green: #27d6a0;
+    --border: #293650;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #10182b;
+    padding: 25px 16px;
+    border-right: 1px solid var(--border);
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 35px;
+    color: white;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-title {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 20px 10px 10px;
+    letter-spacing: 1px;
+}
+
+.nav-btn {
+    width: 100%;
+    text-align: left;
+    border: none;
+    color: #b9c5d8;
+    background: transparent;
+    padding: 13px;
+    border-radius: 9px;
+    margin-bottom: 5px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #29264c;
+    color: white;
+}
+
+.main {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 26px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.profile {
+    background: var(--panel2);
+    padding: 11px 16px;
+    border-radius: 10px;
+    color: white;
+}
+
+.btn {
+    border: none;
+    background: var(--accent);
+    color: white;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    opacity: .85;
+}
+
+.btn.secondary {
+    background: #293650;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.card-value {
+    font-size: 29px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.card-icon {
+    font-size: 24px;
+}
+
+.green { color: var(--green); }
+.purple { color: #aa98ff; }
+.orange { color: #ffb86c; }
+.blue { color: #60c6ff; }
+
+.section {
+    margin-top: 28px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 17px;
+}
+
+.section-header h2 {
+    font-size: 20px;
+}
+
+.progress-card {
+    background: linear-gradient(120deg, #292653, #172b45);
+    padding: 23px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+    border: 1px solid #41416e;
+}
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 11px;
+    background: #34405b;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #8972ff, #29d9a4);
+    border-radius: 20px;
+    transition: width .4s;
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.subject {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 12px;
+    transition: .2s;
+}
+
+.subject:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.subject-icon {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.subject h3 {
+    margin-bottom: 8px;
+}
+
+.subject p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.subject-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.topic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.topic {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.topic-left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.topic input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+.topic small {
+    color: var(--muted);
+    display: block;
+    margin-top: 5px;
+}
+
+.status {
+    font-size: 12px;
+    color: var(--orange);
+}
+
+.status.done {
+    color: var(--green);
+}
+
+.topic-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.small-btn {
+    background: #293650;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.search {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 11px;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+    min-width: 180px;
+}
+
+select {
+    background: var(--panel);
+    color: white;
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 10;
+}
+
+.modal-box {
+    background: #17223a;
+    border: 1px solid var(--border);
+    padding: 25px;
+    width: 100%;
+    max-width: 430px;
+    border-radius: 14px;
+}
+
+.modal-box h2 {
+    margin-bottom: 20px;
+}
+
+.modal-box input,
+.modal-box select {
+    width: 100%;
+    margin-bottom: 13px;
+    padding: 12px;
+    background: #0e172b;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px;
+    background: var(--panel);
+    border-radius: 10px;
+}
+
+/* MOBILE */
+
+@media(max-width: 1000px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .subject-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 13px;
+    }
+
+    .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+    }
+
+    .nav-title { display: none; }
+
+    .nav-btn {
+        white-space: nowrap;
+        width: auto;
+    }
+
+    .layout { display: block; }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 17px;
+    }
+
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .subject-grid { grid-template-columns: 1fr; }
+
+    .topbar h1 { font-size: 21px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="logo">⚡ VIPUL'S <span>CODE</span></div>
+
+    <div class="nav-title">MENU</div>
+
+    <nav>
+        <button class="nav-btn active"
+        onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+
+        <button class="nav-btn"
+        onclick="showPage('subjects',this)">📚 Learning Paths</button>
+
+        <button class="nav-btn"
+        onclick="showPage('topics',this)">💻 All Topics</button>
+
+        <button class="nav-btn"
+        onclick="showPage('projects',this)">🚀 Projects</button>
+
+        <button class="nav-btn"
+        onclick="showPage('practice',this)">🎯 Practice Log</button>
+    </nav>
+
+    <div class="nav-title">PERSONAL</div>
+
+    <button class="nav-btn" onclick="resetProgress()">
+        ↻ Reset Progress
+    </button>
+
+    <button class="nav-btn" onclick="toggleTheme()">
+        🎨 Change Theme
+    </button>
+
+</aside>
+
+
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <h1 id="pageTitle">Dashboard Overview</h1>
+        <p class="subtitle">
+            B.Tech CSE | Artificial Intelligence & Machine Learning
+        </p>
+    </div>
+
+    <div class="profile">👨‍💻 Vipul | Student</div>
+</header>
+
+<div id="dashboardPage">
+
+    <div class="stats">
+
+        <div class="card">
+            <div class="card-icon purple">📚</div>
+            <div class="card-label">Total Topics</div>
+            <div class="card-value" id="totalTopics">0</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon green">✅</div>
+            <div class="card-label">Completed Topics</div>
+            <div class="card-value green" id="completedTopics">0</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon orange">⏳</div>
+            <div class="card-label">Remaining Topics</div>
+            <div class="card-value orange" id="remainingTopics">0</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon blue">📈</div>
+            <div class="card-label">Overall Progress</div>
+            <div class="card-value blue" id="percentage">0%</div>
+        </div>
+
+    </div>
+
+
+    <div class="progress-card">
+
+        <div class="progress-top">
+            <div>
+                <h2>Your Learning Journey 🚀</h2>
+                <p class="subtitle">
+                    Keep learning and improving every day.
+                </p>
+            </div>
+
+            <h2 id="progressText">0%</h2>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="mainProgress"></div>
+        </div>
+
+    </div>
+
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>My Learning Paths</h2>
+            <button class="btn" onclick="showPage('subjects')">
+                View All →
+            </button>
+        </div>
+
+        <div class="subject-grid" id="dashboardSubjects"></div>
+
+    </section>
+
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>Recently Updated Topics</h2>
+            <button class="btn secondary"
+            onclick="showPage('topics')">All Topics</button>
+        </div>
+
+        <div class="topic-list" id="recentTopics"></div>
+
+    </section>
+
+</div>
+
+<div id="subjectsPage" style="display:none">
+
+    <div class="section-header">
+        <h2>All Learning Paths</h2>
+        <button class="btn" onclick="openModal()">+ Add Topic</button>
+    </div>
+
+    <div class="subject-grid" id="allSubjects"></div>
+
+</div>
+
+<div id="topicsPage" style="display:none">
+
+    <div class="section-header">
+        <h2>Topic Management</h2>
+        <button class="btn" onclick="openModal()">+ Add New Topic</button>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+
+        <input class="search" id="searchBox"
+        placeholder="Search topics..."
+        oninput="renderTopics()">
+
+        <select id="filterSelect" onchange="renderTopics()">
+            <option value="All">All Subjects</option>
+            <option value="Java DSA">Java DSA</option>
+            <option value="C++">C++</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Python">Python</option>
+            <option value="AI & ML">AI & ML</option>
+            <option value="Core CS">Core CS</option>
+        </select>
+
+        <select id="statusSelect" onchange="renderTopics()">
+            <option value="All">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+    </div>
+
+    <div class="topic-list" id="allTopics"></div>
+
+</div>
+
+<div id="projectsPage" style="display:none">
+
+    <div class="section-header">
+        <h2>My Project Roadmap</h2>
+        <button class="btn" onclick="addProject()">+ Add Project</button>
+    </div>
+
+    <div class="subject-grid" id="projectList"></div>
+
+</div>
+
+
+<!-- PRACTICE LOG -->
+
+<div id="practicePage" style="display:none">
+
+    <div class="card">
+
+        <h2>Daily Coding Practice 🎯</h2>
+
+        <p class="subtitle">
+            Record your coding practice sessions.
+        </p>
+
+        <br>
+
+        <label>What did you practice today?</label>
+
+        <input class="search" style="width:100%;margin-top:10px"
+        id="practiceInput"
+        placeholder="Example: Solved 2 array problems in Java">
+
+        <br><br>
+
+        <button class="btn" onclick="savePractice()">
+            Save Practice
+        </button>
+
+    </div>
+
+    <section class="section">
+
+        <h2 style="margin-bottom:15px">Practice History</h2>
+
+        <div class="topic-list" id="practiceHistory"></div>
+
+    </section>
+
+</div>
+
+</main>
+</div>
+
+<div class="modal" id="topicModal">
+
+    <div class="modal-box">
+
+        <h2>Add New Learning Topic</h2>
+
+        <input id="newTopic" placeholder="Enter topic name">
+
+        <select id="newSubject">
+            <option>Java DSA</option>
+            <option>C++</option>
+            <option>Web Development</option>
+            <option>Python</option>
+            <option>AI & ML</option>
+            <option>Core CS</option>
+        </select>
+
+        <div class="modal-actions">
+
+            <button class="btn" onclick="addTopic()">
+                Save Topic
+            </button>
+
+            <button class="btn secondary"
+            onclick="closeModal()">Cancel</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const initialTopics = [
+
+["Java DSA", [
+"Java Basics and Syntax",
+"Variables and Data Types",
+"Operators and Conditional Statements",
+"Loops and Patterns",
+"Methods and Recursion",
+"Arrays and Strings",
+"Searching Algorithms",
+"Sorting Algorithms",
+"Time and Space Complexity",
+"Linked Lists",
+"Stacks and Queues",
+"HashMap and HashSet",
+"Trees and Binary Trees",
+"Binary Search Trees",
+"Heaps and Priority Queues",
+"Graphs and Graph Traversal",
+"BFS and DFS",
+"Greedy Algorithms",
+"Backtracking",
+"Dynamic Programming",
+"Tries",
+"Advanced DSA Problems"
+]],
+
+["C++", [
+"C++ Introduction and Setup",
+"Variables and Data Types",
+"Input and Output",
+"Operators",
+"Conditional Statements",
+"Loops",
+"Functions",
+"Arrays and Strings",
+"Pointers",
+"References",
+"Dynamic Memory Allocation",
+"Object Oriented Programming",
+"Classes and Objects",
+"Inheritance",
+"Polymorphism",
+"Encapsulation",
+"Abstraction",
+"STL",
+"Vectors",
+"Stacks and Queues",
+"Maps and Sets",
+"Templates",
+"File Handling"
+]],
+
+["Web Development", [
+"How the Internet Works",
+"HTML Introduction",
+"HTML Elements and Attributes",
+"HTML Forms",
+"Semantic HTML",
+"Tables and Lists",
+"HTML5",
+"CSS Introduction",
+"CSS Selectors",
+"Colors and Typography",
+"Box Model",
+"Margin and Padding",
+"Display and Position",
+"Flexbox",
+"CSS Grid",
+"Responsive Web Design",
+"Media Queries",
+"CSS Animations",
+"CSS Transitions",
+"JavaScript Basics",
+"Variables and Data Types",
+"Operators and Conditions",
+"Loops",
+"Functions",
+"Arrays",
+"Objects",
+"Map, Filter and Reduce",
+"DOM Manipulation",
+"DOM Events",
+"Event Handling",
+"ES6 Features",
+"Arrow Functions",
+"Promises",
+"Async and Await",
+"Fetch API",
+"JSON",
+"Error Handling",
+"Browser Storage",
+"Git and GitHub",
+"React Introduction",
+"React Components",
+"Props and State",
+"React Hooks",
+"API Integration",
+"Node.js Basics",
+"Express.js",
+"REST APIs",
+"SQL and Databases",
+"Authentication",
+"Deployment",
+"Website Projects"
+]],
+
+["Python", [
+"Python Introduction",
+"Variables and Data Types",
+"Input and Output",
+"Operators",
+"Conditional Statements",
+"Loops",
+"Functions",
+"Lists and Tuples",
+"Sets and Dictionaries",
+"Strings",
+"List Comprehensions",
+"Lambda Functions",
+"File Handling",
+"Exception Handling",
+"Modules and Packages",
+"OOP in Python",
+"NumPy",
+"Pandas",
+"Matplotlib",
+"Data Cleaning",
+"Exploratory Data Analysis"
+]],
+
+["AI & ML", [
+"Introduction to Artificial Intelligence",
+"Introduction to Machine Learning",
+"Types of Machine Learning",
+"Supervised Learning",
+"Unsupervised Learning",
+"Reinforcement Learning",
+"Linear Regression",
+"Logistic Regression",
+"Decision Trees",
+"Random Forest",
+"K-Nearest Neighbors",
+"Support Vector Machines",
+"Naive Bayes",
+"K-Means Clustering",
+"Model Training",
+"Train Test Split",
+"Feature Engineering",
+"Data Preprocessing",
+"Model Evaluation",
+"Confusion Matrix",
+"Precision and Recall",
+"Overfitting and Underfitting",
+"Cross Validation",
+"Gradient Descent",
+"Neural Networks",
+"Deep Learning",
+"TensorFlow",
+"PyTorch",
+"Natural Language Processing",
+"Computer Vision",
+"Generative AI",
+"Large Language Models",
+"AI Projects"
+]],
+
+["Core CS", [
+"Computer Fundamentals",
+"Object Oriented Programming",
+"DBMS",
+"SQL",
+"Database Normalization",
+"Operating Systems",
+"Process Management",
+"Memory Management",
+"Computer Networks",
+"OSI Model",
+"TCP/IP",
+"HTTP and HTTPS",
+"Software Engineering",
+"Data Structures Fundamentals",
+"Computer Architecture",
+"Problem Solving",
+"Git and Version Control"
+]]
+
+];
+
+const savedData = localStorage.getItem("vipulTracker");
+
+let topics = savedData
+    ? JSON.parse(savedData).topics
+    : initialTopics.flatMap(([subject, list]) =>
+        list.map(name => ({
+            id: crypto.randomUUID(),
+            name,
+            subject,
+            done: false
+        }))
+    );
+
+let projects = savedData
+    ? JSON.parse(savedData).projects
+    : [
+        {name:"Personal Portfolio Website", done:false},
+        {name:"Java DSA Practice Repository", done:false},
+        {name:"Python Data Analysis Project", done:false},
+        {name:"Machine Learning Prediction Model", done:false},
+        {name:"Student Management System", done:false},
+        {name:"AI Chatbot Project", done:false}
+    ];
+
+let practices = savedData
+    ? JSON.parse(savedData).practices
+    : [];
+
+function saveData() {
+    localStorage.setItem("vipulTracker", JSON.stringify({
+        topics,
+        projects,
+        practices
+    }));
+}
+
+function getStats() {
+
+    const completed = topics.filter(t => t.done).length;
+
+    return {
+        total: topics.length,
+        completed,
+        remaining: topics.length - completed,
+        percentage: topics.length
+            ? Math.round(completed / topics.length * 100)
+            : 0
+    };
+}
+
+
+function getSubjectProgress(subject) {
+
+    const list = topics.filter(t => t.subject === subject);
+
+    const completed = list.filter(t => t.done).length;
+
+    return {
+        total: list.length,
+        completed,
+        percentage: list.length
+            ? Math.round(completed / list.length * 100)
+            : 0
+    };
+}
+
+function renderDashboard() {
+
+    const s = getStats();
+
+    document.getElementById("totalTopics").textContent = s.total;
+    document.getElementById("completedTopics").textContent = s.completed;
+    document.getElementById("remainingTopics").textContent = s.remaining;
+    document.getElementById("percentage").textContent = s.percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        s.percentage + "%";
+
+    document.getElementById("mainProgress").style.width =
+        s.percentage + "%";
+
+    renderSubjects("dashboardSubjects");
+
+    const recent = topics.filter(t => t.done).slice(-5).reverse();
+
+    document.getElementById("recentTopics").innerHTML =
+        recent.length
+        ? recent.map(t => topicHTML(t)).join("")
+        : `<div class="empty">
+            No completed topics yet. Start learning today!
+           </div>`;
+}
+
+const subjectInfo = {
+    "Java DSA": ["☕", "Data Structures & Algorithms"],
+    "C++": ["⚙️", "C++ Programming Language"],
+    "Web Development": ["🌐", "Frontend & Backend Development"],
+    "Python": ["🐍", "Python Programming"],
+    "AI & ML": ["🤖", "Artificial Intelligence & ML"],
+    "Core CS": ["🖥️", "Computer Science Fundamentals"]
+};
+
+function renderSubjects(elementId) {
+
+    const element = document.getElementById(elementId);
+
+    element.innerHTML = Object.keys(subjectInfo).map(subject => {
+
+        const p = getSubjectProgress(subject);
+        const info = subjectInfo[subject];
+
+        return `
+        <div class="subject">
+
+            <div class="subject-icon">${info[0]}</div>
+
+            <h3>${subject}</h3>
+
+            <p>${info[1]}</p>
+
+            <div class="progress-track">
+                <div class="progress-fill"
+                style="width:${p.percentage}%"></div>
+            </div>
+
+            <div class="subject-footer">
+
+                <span>${p.completed}/${p.total} completed</span>
+
+                <strong>${p.percentage}%</strong>
+
+            </div>
+
+            <br>
+
+            <button class="btn secondary"
+            onclick="openSubject('${subject}')">
+                Explore Topics →
+            </button>
+
+        </div>
+        `;
+
+    }).join("");
+}
+
+function topicHTML(t) {
+
+    const status = t.done ? "Completed" : "Pending";
+
+    return `
+    <div class="topic">
+
+        <div class="topic-left">
+
+            <input type="checkbox"
+            ${t.done ? "checked" : ""}
+            onchange="toggleTopic('${t.id}')">
+
+            <div>
+                <strong>${escapeHTML(t.name)}</strong>
+                <small>${escapeHTML(t.subject)}</small>
+            </div>
+
+        </div>
+
+        <div class="topic-actions">
+
+            <span class="status ${t.done ? 'done' : ''}">
+                ${status}
+            </span>
+
+            <button class="small-btn"
+            onclick="deleteTopic('${t.id}')">
+                🗑️
+            </button>
+
+        </div>
+
+    </div>
+    `;
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[c]);
+}
+
+
+function renderTopics() {
+
+    const search = document.getElementById("searchBox").value
+        .toLowerCase();
+
+    const filter = document.getElementById("filterSelect").value;
+
+    const status = document.getElementById("statusSelect").value;
+
+    const filtered = topics.filter(t => {
+
+        const matchesSearch = t.name.toLowerCase().includes(search);
+
+        const matchesSubject = filter === "All" ||
+            t.subject === filter;
+
+        const matchesStatus = status === "All" ||
+            (status === "Completed" && t.done) ||
+            (status === "Pending" && !t.done);
+
+        return matchesSearch && matchesSubject && matchesStatus;
+    });
+
+    document.getElementById("allTopics").innerHTML =
+        filtered.length
+        ? filtered.map(t => topicHTML(t)).join("")
+        : `<div class="empty">No topics found.</div>`;
+}
+
+function toggleTopic(id) {
+
+    const topic = topics.find(t => t.id === id);
+
+    if (!topic) return;
+
+    topic.done = !topic.done;
+
+    saveData();
+    refresh();
+}
+
+function deleteTopic(id) {
+
+    if (!confirm("Delete this topic?")) return;
+
+    topics = topics.filter(t => t.id !== id);
+
+    saveData();
+    refresh();
+}
+
+function openModal() {
+    document.getElementById("topicModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("topicModal").style.display = "none";
+}
+
+function addTopic() {
+
+    const name = document.getElementById("newTopic").value.trim();
+
+    const subject = document.getElementById("newSubject").value;
+
+    if (!name) {
+        alert("Please enter a topic name.");
+        return;
+    }
+
+    topics.push({
+        id: crypto.randomUUID(),
+        name,
+        subject,
+        done: false
+    });
+
+    document.getElementById("newTopic").value = "";
+
+    closeModal();
+    saveData();
+    refresh();
+    showPage("topics");
+}
+
+function openSubject(subject) {
+
+    showPage("topics");
+
+    document.getElementById("filterSelect").value = subject;
+
+    renderTopics();
+}
+
+function renderProjects() {
+
+    document.getElementById("projectList").innerHTML =
+        projects.map((p, i) => `
+
+        <div class="subject">
+
+            <div class="subject-icon">🚀</div>
+
+            <h3>${escapeHTML(p.name)}</h3>
+
+            <p>Personal development project</p>
+
+            <div class="subject-footer">
+
+                <span class="${p.done ? 'green' : 'orange'}">
+                    ${p.done ? 'Completed' : 'In Progress'}
+                </span>
+
+                <button class="small-btn"
+                onclick="toggleProject(${i})">
+                    ${p.done ? 'Undo' : 'Mark Done'}
+                </button>
+
+            </div>
+
+            <br>
+
+            <button class="small-btn"
+            onclick="deleteProject(${i})">Delete</button>
+
+        </div>
+
+        `).join("");
+}
+
+function addProject() {
+
+    const name = prompt("Enter your project name:");
+
+    if (!name || !name.trim()) return;
+
+    projects.push({
+        name: name.trim(),
+        done: false
+    });
+
+    saveData();
+    renderProjects();
+}
+
+function toggleProject(i) {
+    projects[i].done = !projects[i].done;
+    saveData();
+    renderProjects();
+}
+
+function deleteProject(i) {
+
+    if (!confirm("Delete this project?")) return;
+
+    projects.splice(i, 1);
+
+    saveData();
+    renderProjects();
+}
+
+
+function savePractice() {
+
+    const input = document.getElementById("practiceInput");
+
+    const value = input.value.trim();
+
+    if (!value) {
+        alert("Write your practice activity first.");
+        return;
+    }
+
+    practices.unshift({
+        text: value,
+        date: new Date().toLocaleString()
+    });
+
+    input.value = "";
+
+    saveData();
+    renderPractice();
+}
+
+function renderPractice() {
+
+    document.getElementById("practiceHistory").innerHTML =
+
+        practices.length
+        ? practices.map(p => `
+
+            <div class="topic">
+
+                <div>
+                    <strong>${escapeHTML(p.text)}</strong>
+                    <small>${escapeHTML(p.date)}</small>
+                </div>
+
+            </div>
+
+        `).join("")
+
+        : `<div class="empty">
+            Your daily practice history will appear here.
+           </div>`;
+}
+
+function showPage(page, button) {
+
+    const pages = [
+        "dashboard",
+        "subjects",
+        "topics",
+        "projects",
+        "practice"
+    ];
+
+    pages.forEach(p => {
+        document.getElementById(p + "Page").style.display =
+            p === page ? "block" : "none";
+    });
+
+    const titles = {
+        dashboard: "Dashboard Overview",
+        subjects: "My Learning Paths",
+        topics: "All Learning Topics",
+        projects: "My Projects",
+        practice: "Daily Coding Practice"
+    };
+
+    document.getElementById("pageTitle").textContent =
+        titles[page];
+
+    document.querySelectorAll(".nav-btn").forEach(b =>
+        b.classList.remove("active")
+    );
+
+    if (button) button.classList.add("active");
+
+    if (page === "topics") renderTopics();
+    if (page === "projects") renderProjects();
+    if (page === "practice") renderPractice();
+    if (page === "subjects") renderSubjects("allSubjects");
+}
+
+function refresh() {
+    renderDashboard();
+    renderTopics();
+    renderSubjects("allSubjects");
+    renderProjects();
+    renderPractice();
+}
+
+let light = false;
+
+function toggleTheme() {
+
+    light = !light;
+
+    if (light) {
+
+        document.documentElement.style.setProperty(
+            "--bg", "#eef2ff");
+
+        document.documentElement.style.setProperty(
+            "--panel", "#ffffff");
+
+        document.documentElement.style.setProperty(
+            "--panel2", "#e3e9fa");
+
+        document.documentElement.style.setProperty(
+            "--text", "#17223a");
+
+        document.documentElement.style.setProperty(
+            "--muted", "#64748b");
+
+        document.documentElement.style.setProperty(
+            "--border", "#d8deed");
+
+    } else {
+
+        document.documentElement.style.setProperty(
+            "--bg", "#0b1020");
+
+        document.documentElement.style.setProperty(
+            "--panel", "#141d32");
+
+        document.documentElement.style.setProperty(
+            "--panel2", "#1b2740");
+
+        document.documentElement.style.setProperty(
+            "--text", "#f1f5ff");
+
+        document.documentElement.style.setProperty(
+            "--muted", "#94a3b8");
+
+        document.documentElement.style.setProperty(
+            "--border", "#293650");
+    }
+}
+
+function resetProgress() {
+
+    if (!confirm(
+        "Are you sure? This will delete your saved progress, custom topics, projects and practice history."
+    )) return;
+
+    localStorage.removeItem("vipulTracker");
+
+    topics = initialTopics.flatMap(([subject, list]) =>
+        list.map(name => ({
+            id: crypto.randomUUID(),
+            name,
+            subject,
+            done: false
+        }))
+    );
+
+    projects = [
+        {name:"Personal Portfolio Website", done:false},
+        {name:"Java DSA Practice Repository", done:false},
+        {name:"Python Data Analysis Project", done:false},
+        {name:"Machine Learning Prediction Model", done:false},
+        {name:"Student Management System", done:false},
+        {name:"AI Chatbot Project", done:false}
+    ];
+
+    practices = [];
+
+    saveData();
+    refresh();
+    showPage("dashboard");
+}
+
+refresh();
+
+</script>
+
+</body>
+</html>
